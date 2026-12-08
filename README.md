@@ -45,12 +45,6 @@ curl -G https://start.spring.io/starter.zip \
 ## Launch the application
 ```bash
 ./mvnw spring-boot:run
-
-# Launch with encryption
-mvn spring-boot:run -Dspring-boot.run.jvmArguments='-Djasypt.encryptor.password=hF6O5a24i6JjT0q6'
-
-# Launch with .env file encryption
-export $(cat .env | xargs) && mvn spring-boot:run
 ````
 
 ## Create the folder structure
@@ -90,8 +84,6 @@ store-api/                                  <-- Project root directory
 
 ## Encrypt the password
 
-
-
 ```bash
 # Example
 # mvn jasypt:encrypt-value -Djasypt.encryptor.password=<realpassword> -Djasypt.plugin.value=<key> -Djasypt.encryptor.algorithm=PBEWithHMACSHA512AndAES_256 -Djasypt.encryptor.ivGeneratorClassname=org.jasypt.iv.RandomIvGenerator
@@ -112,4 +104,97 @@ ENC(pTbcOLKm9oVWqT8QnTHRt8FbwdmrYwQVHjrtfgqbBWlXcbx/zBQgxmMjJKu6ymxd5r1WoKMifa9P
 [INFO] Total time:  0.760 s
 [INFO] Finished at: 2001-01-02T00:45:06-06:00
 [INFO] ------------------------------------------------------------------------
+```
+## Launch the test
+```bash
+./mvnw test
+````
+## Endpoints
+### get - https://link.com/api/products
+### Example body output
+```json
+[
+    {
+        "categoryName": "Electrónica",
+        "createdAt": null,
+        "description": "Laptop de alta gama",
+        "id": "b4da1124-f437-4f92-ba37-dbec258b32b1",
+        "name": "Laptop HP",
+        "price": 1200.50,
+        "stock": 10,
+        "updatedAt": null
+    },
+    {
+        "categoryName": "Electrónica",
+        "createdAt": null,
+        "description": "Teléfono inteligente",
+        "id": "a5e448e6-02ba-4cbe-ad1a-d99835393c12",
+        "name": "Smartphone Samsung",
+        "price": 800.00,
+        "stock": 20,
+        "updatedAt": null
+    }
+]
+```
+### get - https://link.com/api/categories
+### Example body output
+```json
+[
+    {
+        "createdAt": "2026-12-02T05:29:33.739434Z",
+        "id": "d9e08006-78e6-4250-8017-641e93f8af20",
+        "name": "Electrónica",
+        "products": [
+            {
+                "categoryName": "Electrónica",
+                "createdAt": "2026-12-02T05:29:33.739434Z",
+                "description": "Laptop de alta gama",
+                "id": "46b876a4-f85f-4915-9a77-1d072336aeca",
+                "name": "Laptop HP",
+                "price": 1200.50,
+                "stock": 10,
+                "updatedAt": "2026-12-02T05:29:33.739434Z"
+            },
+            {
+                "categoryName": "Electrónica",
+                "createdAt": "2026-12-02T05:29:33.739434Z",
+                "description": "Teléfono inteligente",
+                "id": "a09697ec-bdf5-4fb7-861d-d9877acdef85",
+                "name": "Smartphone Samsung",
+                "price": 800.00,
+                "stock": 20,
+                "updatedAt": "2026-12-02T05:29:33.739434Z"
+            }
+        ],
+        "updatedAt": "2026-12-02T05:29:33.739434Z"
+    },
+    {
+        "createdAt": "2026-12-02T05:29:33.739434Z",
+        "id": "d99d8103-5c17-400b-afab-77ad06746dd1",
+        "name": "Libros",
+        "products": [
+            {
+                "categoryName": "Libros",
+                "createdAt": "2026-12-02T05:29:33.739434Z",
+                "description": "Libro sobre buenas prácticas",
+                "id": "68005a84-3df0-4bda-a290-659782482d6c",
+                "name": "Clean Code",
+                "price": 45.99,
+                "stock": 5,
+                "updatedAt": "2026-12-02T05:29:33.739434Z"
+            },
+            {
+                "categoryName": "Libros",
+                "createdAt": "2026-12-02T05:29:33.739434Z",
+                "description": "Libro avanzado de Java",
+                "id": "9ba0e465-cdc7-42fd-99e5-4d5da8235ed9",
+                "name": "Effective Java",
+                "price": 55.00,
+                "stock": 3,
+                "updatedAt": "2026-12-02T05:29:33.739434Z"
+            }
+        ],
+        "updatedAt": "2026-12-02T05:29:33.739434Z"
+    }
+]
 ```
