@@ -105,9 +105,18 @@ ENC(pTbcOLKm9oVWqT8QnTHRt8FbwdmrYwQVHjrtfgqbBWlXcbx/zBQgxmMjJKu6ymxd5r1WoKMifa9P
 [INFO] Finished at: 2001-01-02T00:45:06-06:00
 [INFO] ------------------------------------------------------------------------
 ```
-## Launch the test
+## Launch test
+### Launch the all unit test
 ```bash
 ./mvnw test
+````
+### Launch the all integrations test
+```bash
+mvn verify
+````
+### Launch the specific integration or unit test
+```bash
+mvn test -Dtest=CategoryServiceTest
 ````
 ## Endpoints
 ### get - https://link.com/api/products
